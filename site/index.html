@@ -4,12 +4,339 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub Actions CI/CD</title>
+    <title>GitHub Actions CI/CD | Software Engineering NPRU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070913;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --accent: #34d399;
+            --card-bg: rgba(17, 24, 39, 0.65);
+            --border-light: rgba(255, 255, 255, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        /* 3D Perspective Grid Floor */
+        .grid-floor {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            bottom: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotateX(65deg);
+            animation: gridMove 15s linear infinite;
+            mask-image: radial-gradient(circle at center, black 15%, transparent 65%);
+            -webkit-mask-image: radial-gradient(circle at center, black 15%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: rotateX(65deg) translateY(0); }
+            100% { transform: rotateX(65deg) translateY(50px); }
+        }
+
+        /* Ambient Glowing Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+            transition: transform 0.2s ease-out;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, #38bdf8, #3b82f6);
+            top: 10%;
+            left: 18%;
+        }
+
+        .orb-2 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, #818cf8, #6366f1);
+            bottom: 8%;
+            right: 16%;
+        }
+
+        /* 3D Card Container */
+        .scene {
+            z-index: 2;
+            padding: 20px;
+            width: 100%;
+            max-width: 680px;
+            perspective: 1200px;
+        }
+
+        .card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: 28px;
+            padding: 56px 44px;
+            text-align: center;
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        /* Dynamic Light Reflection */
+        .glare {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* Floating 3D CSS Cube */
+        .cube-wrapper {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 28px;
+            perspective: 600px;
+            transform: translateZ(55px);
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinCube 10s linear infinite;
+        }
+
+        .face {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border: 1.5px solid rgba(56, 189, 248, 0.7);
+            background: rgba(56, 189, 248, 0.12);
+            box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #7dd3fc;
+        }
+
+        .front  { transform: rotateY(0deg) translateZ(32px); }
+        .back   { transform: rotateY(180deg) translateZ(32px); }
+        .right  { transform: rotateY(90deg) translateZ(32px); }
+        .left   { transform: rotateY(-90deg) translateZ(32px); }
+        .top    { transform: rotateX(90deg) translateZ(32px); }
+        .bottom { transform: rotateX(-90deg) translateZ(32px); }
+
+        @keyframes spinCube {
+            0%   { transform: rotateX(-20deg) rotateY(0deg); }
+            100% { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+
+        /* Status Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            transform: translateZ(35px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        /* Main Heading (Elevated in 3D Z-space) */
+        h1 {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 25%, #7dd3fc 65%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(65px);
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+        }
+
+        /* Subtitle */
+        p {
+            font-size: 1.08rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            max-width: 460px;
+            margin: 0 auto 32px;
+            transform: translateZ(40px);
+        }
+
+        /* Pipeline Pills */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            transform: translateZ(45px);
+        }
+
+        .step {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            transition: all 0.25s ease;
+        }
+
+        .step:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .arrow {
+            color: #475569;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 40px 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Hello Software Engineering NPRU</h1>
-    <p>Deployed automatically with GitHub Actions.</p>
+    <div class="grid-floor"></div>
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+
+    <main class="scene">
+        <div class="card" id="card">
+            <div class="glare" id="glare"></div>
+
+            <!-- 3D Spinning Cube -->
+            <div class="cube-wrapper">
+                <div class="cube">
+                    <div class="face front">CI/CD</div>
+                    <div class="face back">NPRU</div>
+                    <div class="face right">BUILD</div>
+                    <div class="face left">TEST</div>
+                    <div class="face top">DEPLOY</div>
+                    <div class="face bottom">LIVE</div>
+                </div>
+            </div>
+
+            <div class="badge">
+                <span class="dot"></span>
+                <span>DEPLOYMENT ACTIVE</span>
+            </div>
+
+            <h1>Hello Software Engineering NPRU</h1>
+            <p>Deployed automatically with GitHub Actions.</p>
+
+            <div class="pipeline">
+                <span class="step">1. Test</span>
+                <span class="arrow">→</span>
+                <span class="step">2. Build</span>
+                <span class="arrow">→</span>
+                <span class="step">3. GitHub Pages</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const card = document.getElementById('card');
+        const glare = document.getElementById('glare');
+        const orb1 = document.getElementById('orb1');
+        const orb2 = document.getElementById('orb2');
+
+        document.addEventListener('mousemove', (e) => {
+            const { innerWidth: w, innerHeight: h } = window;
+            const x = (e.clientX / w - 0.5) * 2; // -1 to 1
+            const y = (e.clientY / h - 0.5) * 2; // -1 to 1
+
+            // 3D Tilt effect on card
+            const rotateY = x * 14;
+            const rotateX = -y * 14;
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            // Parallax movement on background orbs
+            orb1.style.transform = `translate(${x * -30}px, ${y * -30}px)`;
+            orb2.style.transform = `translate(${x * 35}px, ${y * 35}px)`;
+
+            // Update glare position
+            const rect = card.getBoundingClientRect();
+            const glareX = ((e.clientX - rect.left) / rect.width) * 100;
+            const glareY = ((e.clientY - rect.top) / rect.height) * 100;
+            glare.style.opacity = '1';
+            glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.16), transparent 60%)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            glare.style.opacity = '0';
+        });
+    </script>
 </body>
 
 </html>
