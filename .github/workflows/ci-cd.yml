@@ -21,7 +21,7 @@ jobs:
       - name: Test Website
         run: |
           test -s site/index.html
-          grep -q "<h1>Hello CI/CD!</h1>" site/index.html
+          grep -q "<h1>Hello Software Engineering NPRU</h1>" site/index.html
 
       - name: Build Website
         run: |
