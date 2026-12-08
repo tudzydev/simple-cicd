@@ -17,19 +17,23 @@ jobs:
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v6
+
       - name: Test Website
         run: |
           test -s site/index.html
           grep -q "<h1>Hello CI/CD!</h1>" site/index.html
+
       - name: Build Website
         run: |
           mkdir -p dist
           cp -r site/. dist/
+
       - name: Upload Artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
   cd:
     name: Deploy to GitHub Pages
     needs: ci
