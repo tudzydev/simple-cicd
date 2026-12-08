@@ -7,15 +7,19 @@
     <title>GitHub Actions CI/CD | Software Engineering NPRU</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #070913;
+            --bg-dark: #060811;
             --primary: #38bdf8;
             --secondary: #818cf8;
             --accent: #34d399;
-            --card-bg: rgba(17, 24, 39, 0.65);
-            --border-light: rgba(255, 255, 255, 0.14);
+            --warning: #fbbf24;
+            --card-bg: rgba(15, 23, 42, 0.68);
+            --subcard-bg: rgba(30, 41, 59, 0.55);
+            --border-light: rgba(255, 255, 255, 0.12);
         }
 
         * {
@@ -30,23 +34,25 @@
             color: #f8fafc;
             font-family: 'Inter', sans-serif;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            perspective: 1200px;
+            overflow-x: hidden;
+            perspective: 1400px;
             position: relative;
+            padding: 40px 16px;
         }
 
         /* 3D Perspective Grid Floor */
         .grid-floor {
-            position: absolute;
+            position: fixed;
             width: 200%;
             height: 200%;
             bottom: -50%;
             left: -50%;
-            background-image: 
-                linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
             background-size: 50px 50px;
             transform: rotateX(65deg);
             animation: gridMove 15s linear infinite;
@@ -57,78 +63,86 @@
         }
 
         @keyframes gridMove {
-            0% { transform: rotateX(65deg) translateY(0); }
-            100% { transform: rotateX(65deg) translateY(50px); }
+            0% {
+                transform: rotateX(65deg) translateY(0);
+            }
+
+            100% {
+                transform: rotateX(65deg) translateY(50px);
+            }
         }
 
         /* Ambient Glowing Orbs */
         .orb {
-            position: absolute;
+            position: fixed;
             border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.55;
+            filter: blur(90px);
+            opacity: 0.45;
             pointer-events: none;
             z-index: 0;
             transition: transform 0.2s ease-out;
         }
 
         .orb-1 {
-            width: 340px;
-            height: 340px;
-            background: radial-gradient(circle, #38bdf8, #3b82f6);
-            top: 10%;
-            left: 18%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, #38bdf8, #2563eb);
+            top: 5%;
+            left: 12%;
         }
 
         .orb-2 {
-            width: 380px;
-            height: 380px;
-            background: radial-gradient(circle, #818cf8, #6366f1);
-            bottom: 8%;
-            right: 16%;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, #818cf8, #4f46e5);
+            bottom: 5%;
+            right: 12%;
         }
 
-        /* 3D Card Container */
+        /* Main 3D Scene */
         .scene {
             z-index: 2;
-            padding: 20px;
             width: 100%;
-            max-width: 680px;
-            perspective: 1200px;
+            max-width: 920px;
+            perspective: 1400px;
         }
 
         .card {
             position: relative;
             background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--border-light);
-            border-radius: 28px;
-            padding: 56px 44px;
-            text-align: center;
-            box-shadow: 
-                0 30px 60px -15px rgba(0, 0, 0, 0.75),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 48px 40px;
+            box-shadow:
+                0 35px 70px -15px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
             transform-style: preserve-3d;
-            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transition: transform 0.15s ease-out;
         }
 
-        /* Dynamic Light Reflection */
         .glare {
             position: absolute;
             inset: 0;
-            border-radius: 28px;
+            border-radius: 30px;
             background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14), transparent 60%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
         }
 
+        /* Header Section */
+        .hero-header {
+            text-align: center;
+            transform-style: preserve-3d;
+        }
+
         /* Floating 3D CSS Cube */
         .cube-wrapper {
             width: 64px;
             height: 64px;
-            margin: 0 auto 28px;
+            margin: 0 auto 24px;
             perspective: 600px;
             transform: translateZ(55px);
         }
@@ -145,8 +159,8 @@
             position: absolute;
             width: 64px;
             height: 64px;
-            border: 1.5px solid rgba(56, 189, 248, 0.7);
-            background: rgba(56, 189, 248, 0.12);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            background: rgba(56, 189, 248, 0.14);
             box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.25);
             display: flex;
             align-items: center;
@@ -157,34 +171,54 @@
             color: #7dd3fc;
         }
 
-        .front  { transform: rotateY(0deg) translateZ(32px); }
-        .back   { transform: rotateY(180deg) translateZ(32px); }
-        .right  { transform: rotateY(90deg) translateZ(32px); }
-        .left   { transform: rotateY(-90deg) translateZ(32px); }
-        .top    { transform: rotateX(90deg) translateZ(32px); }
-        .bottom { transform: rotateX(-90deg) translateZ(32px); }
-
-        @keyframes spinCube {
-            0%   { transform: rotateX(-20deg) rotateY(0deg); }
-            100% { transform: rotateX(-20deg) rotateY(360deg); }
+        .front {
+            transform: rotateY(0deg) translateZ(32px);
         }
 
-        /* Status Badge */
+        .back {
+            transform: rotateY(180deg) translateZ(32px);
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(32px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(32px);
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(32px);
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(32px);
+        }
+
+        @keyframes spinCube {
+            0% {
+                transform: rotateX(-20deg) rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateX(-20deg) rotateY(360deg);
+            }
+        }
+
         .badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 7px 16px;
+            padding: 6px 16px;
             border-radius: 999px;
             background: rgba(52, 211, 153, 0.12);
             border: 1px solid rgba(52, 211, 153, 0.35);
             color: var(--accent);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             transform: translateZ(35px);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
         }
 
         .dot {
@@ -197,59 +231,77 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.6; }
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
         }
 
-        /* Main Heading (Elevated in 3D Z-space) */
         h1 {
             font-size: clamp(1.85rem, 4vw, 2.75rem);
             font-weight: 800;
             line-height: 1.2;
             letter-spacing: -0.02em;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             background: linear-gradient(135deg, #ffffff 25%, #7dd3fc 65%, #a5b4fc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            transform: translateZ(65px);
+            transform: translateZ(60px);
             filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
         }
 
-        /* Subtitle */
-        p {
-            font-size: 1.08rem;
+        .subtitle {
+            font-size: 1.05rem;
             color: #94a3b8;
             line-height: 1.6;
-            max-width: 460px;
-            margin: 0 auto 32px;
-            transform: translateZ(40px);
+            max-width: 540px;
+            margin: 0 auto 28px;
+            transform: translateZ(35px);
         }
 
-        /* Pipeline Pills */
-        .pipeline {
+        /* Interactive Pipeline Flow */
+        .pipeline-bar {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
+            margin-bottom: 36px;
             transform: translateZ(45px);
         }
 
         .step {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            padding: 8px 14px;
-            border-radius: 10px;
+            font-size: 0.8rem;
+            padding: 9px 15px;
+            border-radius: 12px;
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             color: #e2e8f0;
-            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
         }
 
-        .step:hover {
-            background: rgba(56, 189, 248, 0.18);
+        .step.active {
+            background: rgba(56, 189, 248, 0.2);
             border-color: var(--primary);
-            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .step.done {
+            background: rgba(52, 211, 153, 0.15);
+            border-color: var(--accent);
+            color: #6ee7b7;
         }
 
         .arrow {
@@ -257,9 +309,178 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        @media (max-width: 520px) {
+        /* 3-Column 3D Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+            transform-style: preserve-3d;
+            transform: translateZ(30px);
+        }
+
+        .feature-card {
+            background: var(--subcard-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px 20px;
+            text-align: left;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            transform: translateZ(20px);
+        }
+
+        .feature-card:hover {
+            transform: translateZ(42px) translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.86rem;
+            color: #94a3b8;
+            line-height: 1.55;
+        }
+
+        /* Terminal Log Box */
+        .terminal {
+            background: rgba(3, 7, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            transform: translateZ(35px);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .terminal-header {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .w-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .w-red {
+            background: #ef4444;
+        }
+
+        .w-yellow {
+            background: #f59e0b;
+        }
+
+        .w-green {
+            background: #10b981;
+        }
+
+        .terminal-title {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .sim-btn {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sim-btn:hover {
+            background: rgba(56, 189, 248, 0.3);
+            color: #ffffff;
+        }
+
+        .terminal-body {
+            padding: 16px 18px;
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .log-line {
+            display: flex;
+            gap: 10px;
+        }
+
+        .log-time {
+            color: #64748b;
+        }
+
+        .log-ok {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .log-cmd {
+            color: #7dd3fc;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: #64748b;
+            transform: translateZ(20px);
+        }
+
+        .footer strong {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
             .card {
-                padding: 40px 24px;
+                padding: 36px 22px;
             }
         }
     </style>
@@ -274,33 +495,95 @@
         <div class="card" id="card">
             <div class="glare" id="glare"></div>
 
-            <!-- 3D Spinning Cube -->
-            <div class="cube-wrapper">
-                <div class="cube">
-                    <div class="face front">CI/CD</div>
-                    <div class="face back">NPRU</div>
-                    <div class="face right">BUILD</div>
-                    <div class="face left">TEST</div>
-                    <div class="face top">DEPLOY</div>
-                    <div class="face bottom">LIVE</div>
+            <!-- Hero Header -->
+            <div class="hero-header">
+                <div class="cube-wrapper">
+                    <div class="cube">
+                        <div class="face front">CI/CD</div>
+                        <div class="face back">NPRU</div>
+                        <div class="face right">BUILD</div>
+                        <div class="face left">TEST</div>
+                        <div class="face top">DEPLOY</div>
+                        <div class="face bottom">LIVE</div>
+                    </div>
+                </div>
+
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span>DEPLOYMENT ACTIVE • GITHUB PAGES</span>
+                </div>
+
+                <h1>Hello Software Engineering NPRU</h1>
+                <p class="subtitle">
+                    Automated Continuous Integration &amp; Continuous Deployment pipeline powered by GitHub Actions
+                    workflows.
+                </p>
+
+                <!-- Interactive Pipeline Steps -->
+                <div class="pipeline-bar">
+                    <div class="step done" id="step-1">✓ 1. Checkout &amp; Test</div>
+                    <span class="arrow">→</span>
+                    <div class="step done" id="step-2">✓ 2. Build Artifact</div>
+                    <span class="arrow">→</span>
+                    <div class="step done" id="step-3">✓ 3. Deploy Pages</div>
                 </div>
             </div>
 
-            <div class="badge">
-                <span class="dot"></span>
-                <span>DEPLOYMENT ACTIVE</span>
-            </div>
+            <!-- 3D Feature Cards -->
+            <section class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">CI</div>
+                    <h3>Automated Testing</h3>
+                    <p>Validates HTML structure, file integrity, and required content markers automatically on every
+                        push and pull request.</p>
+                </div>
 
-            <h1>Hello Software Engineering NPRU</h1>
-            <p>Deployed automatically with GitHub Actions.</p>
+                <div class="feature-card">
+                    <div class="feature-icon">PKG</div>
+                    <h3>Artifact Packaging</h3>
+                    <p>Compiles static assets into a clean <code>dist/</code> bundle and uploads versioned artifacts
+                        ready for release.</p>
+                </div>
 
-            <div class="pipeline">
-                <span class="step">1. Test</span>
-                <span class="arrow">→</span>
-                <span class="step">2. Build</span>
-                <span class="arrow">→</span>
-                <span class="step">3. GitHub Pages</span>
-            </div>
+                <div class="feature-card">
+                    <div class="feature-icon">CD</div>
+                    <h3>Zero-Downtime CD</h3>
+                    <p>Publishes verified builds directly to GitHub Pages using OIDC token authentication without manual
+                        intervention.</p>
+                </div>
+            </section>
+
+            <!-- Live Workflow Console -->
+            <section class="terminal">
+                <div class="terminal-header">
+                    <div class="window-dots">
+                        <span class="w-dot w-red"></span>
+                        <span class="w-dot w-yellow"></span>
+                        <span class="w-dot w-green"></span>
+                    </div>
+                    <span class="terminal-title">workflow: Simple CI/CD Pipeline (main)</span>
+                    <button class="sim-btn" id="simBtn" onclick="simulatePipeline()">▶ Simulate Run</button>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="log-line"><span class="log-time">[00:01]</span><span
+                            class="log-ok">✔</span><span>actions/checkout@v6 — Repository cloned successfully</span>
+                    </div>
+                    <div class="log-line"><span class="log-time">[00:03]</span><span class="log-ok">✔</span><span
+                            class="log-cmd">test -s site/index.html &amp;&amp; grep -q "Hello Software Engineering
+                            NPRU"</span></div>
+                    <div class="log-line"><span class="log-time">[00:04]</span><span
+                            class="log-ok">✔</span><span>actions/upload-pages-artifact@v4 — Uploaded dist/
+                            artifact</span></div>
+                    <div class="log-line"><span class="log-time">[00:09]</span><span
+                            class="log-ok">✔</span><span>actions/deploy-pages@v4 — Live at GitHub Pages</span></div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <span>Department of <strong>Software Engineering</strong>, Nakhon Pathom Rajabhat University</span>
+                <span>Branch: <strong>main</strong> • Runner: <strong>ubuntu-latest</strong></span>
+            </footer>
         </div>
     </main>
 
@@ -310,32 +593,83 @@
         const orb1 = document.getElementById('orb1');
         const orb2 = document.getElementById('orb2');
 
+        // 3D Tilt & Parallax Effect
         document.addEventListener('mousemove', (e) => {
             const { innerWidth: w, innerHeight: h } = window;
-            const x = (e.clientX / w - 0.5) * 2; // -1 to 1
-            const y = (e.clientY / h - 0.5) * 2; // -1 to 1
+            const x = (e.clientX / w - 0.5) * 2;
+            const y = (e.clientY / h - 0.5) * 2;
 
-            // 3D Tilt effect on card
-            const rotateY = x * 14;
-            const rotateX = -y * 14;
+            const rotateY = x * 8;
+            const rotateX = -y * 8;
             card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 
-            // Parallax movement on background orbs
             orb1.style.transform = `translate(${x * -30}px, ${y * -30}px)`;
             orb2.style.transform = `translate(${x * 35}px, ${y * 35}px)`;
 
-            // Update glare position
             const rect = card.getBoundingClientRect();
             const glareX = ((e.clientX - rect.left) / rect.width) * 100;
             const glareY = ((e.clientY - rect.top) / rect.height) * 100;
             glare.style.opacity = '1';
-            glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.16), transparent 60%)`;
+            glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.14), transparent 60%)`;
         });
 
         document.addEventListener('mouseleave', () => {
             card.style.transform = 'rotateX(0deg) rotateY(0deg)';
             glare.style.opacity = '0';
         });
+
+        // Interactive CI/CD Pipeline Simulation
+        function simulatePipeline() {
+            const btn = document.getElementById('simBtn');
+            const body = document.getElementById('terminalBody');
+            const steps = [
+                document.getElementById('step-1'),
+                document.getElementById('step-2'),
+                document.getElementById('step-3')
+            ];
+
+            btn.disabled = true;
+            btn.textContent = 'Running...';
+            body.innerHTML = '';
+
+            steps.forEach((s, idx) => {
+                s.className = 'step';
+                s.textContent = `${idx + 1}. ${['Checkout & Test', 'Build Artifact', 'Deploy Pages'][idx]}`;
+            });
+
+            const sequence = [
+                { time: '[00:01]', step: 0, state: 'active', text: 'Running actions/checkout@v6 & HTML assertions...', cmd: true },
+                { time: '[00:03]', step: 0, state: 'done', text: '✔ Passed: site/index.html verified (exit code 0)', ok: true },
+                { time: '[00:04]', step: 1, state: 'active', text: 'Packaging site/ into dist/ and uploading pages artifact...', cmd: true },
+                { time: '[00:06]', step: 1, state: 'done', text: '✔ Artifact uploaded successfully', ok: true },
+                { time: '[00:07]', step: 2, state: 'active', text: 'Deploying artifact to GitHub Pages environment...', cmd: true },
+                { time: '[00:10]', step: 2, state: 'done', text: '✔ Deployment complete! Website is live.', ok: true }
+            ];
+
+            sequence.forEach((item, index) => {
+                setTimeout(() => {
+                    const el = steps[item.step];
+                    const labels = ['Checkout & Test', 'Build Artifact', 'Deploy Pages'];
+                    if (item.state === 'active') {
+                        el.className = 'step active';
+                        el.textContent = `⟳ ${item.step + 1}. ${labels[item.step]}`;
+                    } else {
+                        el.className = 'step done';
+                        el.textContent = `✓ ${item.step + 1}. ${labels[item.step]}`;
+                    }
+
+                    const line = document.createElement('div');
+                    line.className = 'log-line';
+                    line.innerHTML = `<span class="log-time">${item.time}</span><span class="${item.ok ? 'log-ok' : 'log-cmd'}">${item.text}</span>`;
+                    body.appendChild(line);
+
+                    if (index === sequence.length - 1) {
+                        btn.disabled = false;
+                        btn.textContent = '▶ Simulate Run';
+                    }
+                }, (index + 1) * 650);
+            });
+        }
     </script>
 </body>
 
